@@ -1,0 +1,44 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "gd32-debug",
+      "request": "launch",
+      "name": "GD32: Debug",
+      "executable": "d:\\_E\\projects\\embedded\\my-gd32-project\\build\\Debug\\my-gd32-project.elf",
+      "device": "GD32H759IMK6",
+      "probe": "openocd",
+      "sn": "",
+      "cfg": [
+        "d:\\_E\\projects\\embedded\\my-gd32-project\\openocd_gdlink\\openocd_gdlink.cfg"
+      ],
+      "port": 5099,
+      "svdFile": "GD32H7xx.svd",
+      "resetOnConnect": true,
+      "loadSymbolsOnly": false,
+      "freezePeripherals": false,
+      "runToMain": true
+    },
+    {
+      "type": "gd32-debug",
+      "request": "launch",
+      "name": "GD32: Release",
+      "executable": "d:\\_E\\projects\\embedded\\my-gd32-project\\build\\Release\\my-gd32-project.elf",
+      "device": "GD32H759IMK6",
+      "probe": "openocd",
+      "sn": "",
+      "cfg": [
+        "d:\\_E\\projects\\embedded\\my-gd32-project\\openocd_gdlink\\openocd_gdlink.cfg"
+      ],
+      "port": 5099,
+      "svdFile": "GD32H7xx.svd",
+      "resetOnConnect": true,
+      "loadSymbolsOnly": false,
+      "freezePeripherals": false,
+      "runToMain": true
+    }
+  ]
+}

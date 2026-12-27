@@ -1,0 +1,7 @@
+{
+  "cmake.cmakePath": "cmake",
+  "cmake.configureOnOpen": true,
+  "cmake.useVsDeveloperEnvironment": "never",
+  "debug.allowBreakpointsEverywhere": true,
+  "angcyo-httpServer.uploadFolderWin": "d:\\_E\\projects\\embedded\\my-gd32-project"
+}

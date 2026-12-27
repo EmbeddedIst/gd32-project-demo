@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GD32 Build Release",
+      "type": "process",
+      "command": "C:/Users/angcyo/AppData/Local/gd32/toolchains/cmake/4.2.3/bin/cmake.exe",
+      "args": ["--build", "build/Release"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "GD32 Flash Release",
+      "type": "process",
+      "command": "D:/_D/GD32EB_v1.5.13_Rel/GD32EB/plugins/com.gd.tools.openocd_1.0.5.202610230124/Tools/OpenOCD/bin/openocd.exe",
+      "args": [
+        "-f",
+        "openocd_gdlink/openocd_gdlink.cfg",
+        "-c",
+        "program build/Release/my-gd32-project.elf verify reset exit"
+      ],
+      "options": { "cwd": "${workspaceFolder}" },
+      "dependsOn": "Build Release",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}
