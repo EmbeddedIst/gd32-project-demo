@@ -23,6 +23,20 @@
       "dependsOn": "Build Release",
       "group": { "kind": "build", "isDefault": true },
       "problemMatcher": []
+    },
+    {
+      "type": "cmake",
+      "label": "configure-GD32",
+      "command": "configure"
+    },
+    {
+      "type": "cmake",
+      "label": "build-GD32-Firmware",
+      "command": "build",
+      "targets": ["all"],
+      "dependsOn": "configure-GD32",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
     }
   ]
 }

@@ -20,7 +20,8 @@
       "resetOnConnect": true,
       "loadSymbolsOnly": false,
       "freezePeripherals": false,
-      "runToMain": true
+      "runToMain": true,
+      "preLaunchTask": "build-GD32-Firmware"
     },
     {
       "type": "gd32-debug",
