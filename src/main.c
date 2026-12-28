@@ -50,7 +50,7 @@ void mpu_config(void);
     \param[out] none
     \retval     none
 */
-int main(void)
+int gd_main(void)
 {
 #ifdef __FIRMWARE_VERSION_DEFINE
     uint32_t fw_ver = 0;
@@ -83,17 +83,21 @@ int main(void)
     printf("\r\nCK_APB1 is %d", rcu_clock_freq_get(CK_APB1));
     printf("\r\nCK_APB2 is %d", rcu_clock_freq_get(CK_APB2));
 
-    while(1) {
-        if(RESET == gd_eval_key_state_get(KEY_WAKEUP)) {
+    while (1)
+    {
+        if (RESET == gd_eval_key_state_get(KEY_WAKEUP))
+        {
             delay_1ms(50);
-            if(RESET == gd_eval_key_state_get(KEY_WAKEUP)) {
+            if (RESET == gd_eval_key_state_get(KEY_WAKEUP))
+            {
 #ifndef GD32H75E
                 gd_eval_led_toggle(LED2);
 #else
                 gd_eval_led_toggle(LED4);
 #endif /* GD32H75E */
             }
-            while(RESET == gd_eval_key_state_get(KEY_WAKEUP)) {
+            while (RESET == gd_eval_key_state_get(KEY_WAKEUP))
+            {
             }
         }
     }
@@ -109,22 +113,31 @@ void led_spark(void)
 {
     static __IO uint32_t timingdelaylocal = 0U;
 
-    if(timingdelaylocal) {
+    if (timingdelaylocal)
+    {
 #ifndef GD32H75E
-        if(timingdelaylocal < 500U) {
+        if (timingdelaylocal < 500U)
+        {
             gd_eval_led_on(LED1);
-        } else {
+        }
+        else
+        {
             gd_eval_led_off(LED1);
         }
 #else
-        if(timingdelaylocal < 500U) {
+        if (timingdelaylocal < 500U)
+        {
             gd_eval_led_on(LED3);
-        } else {
+        }
+        else
+        {
             gd_eval_led_off(LED3);
         }
 #endif /* GD32H75E */
         timingdelaylocal--;
-    } else {
+    }
+    else
+    {
         timingdelaylocal = 1000U;
     }
 }
@@ -161,19 +174,52 @@ void mpu_config(void)
     /* configure the MPU attributes for the entire 4GB area, Reserved, no access */
     /* This configuration is highly recommended to prevent Speculative Prefetching of external memory,
        which may cause CPU read locks and even system errors */
-    mpu_init_struct.region_base_address  = 0x0;
-    mpu_init_struct.region_size          = MPU_REGION_SIZE_4GB;
-    mpu_init_struct.access_permission    = MPU_AP_NO_ACCESS;
-    mpu_init_struct.access_bufferable    = MPU_ACCESS_NON_BUFFERABLE;
-    mpu_init_struct.access_cacheable     = MPU_ACCESS_NON_CACHEABLE;
-    mpu_init_struct.access_shareable     = MPU_ACCESS_SHAREABLE;
-    mpu_init_struct.region_number        = MPU_REGION_NUMBER0;
-    mpu_init_struct.subregion_disable    = 0x87;
-    mpu_init_struct.instruction_exec     = MPU_INSTRUCTION_EXEC_NOT_PERMIT;
-    mpu_init_struct.tex_type             = MPU_TEX_TYPE0;
+    mpu_init_struct.region_base_address = 0x0;
+    mpu_init_struct.region_size = MPU_REGION_SIZE_4GB;
+    mpu_init_struct.access_permission = MPU_AP_NO_ACCESS;
+    mpu_init_struct.access_bufferable = MPU_ACCESS_NON_BUFFERABLE;
+    mpu_init_struct.access_cacheable = MPU_ACCESS_NON_CACHEABLE;
+    mpu_init_struct.access_shareable = MPU_ACCESS_SHAREABLE;
+    mpu_init_struct.region_number = MPU_REGION_NUMBER0;
+    mpu_init_struct.subregion_disable = 0x87;
+    mpu_init_struct.instruction_exec = MPU_INSTRUCTION_EXEC_NOT_PERMIT;
+    mpu_init_struct.tex_type = MPU_TEX_TYPE0;
     mpu_region_config(&mpu_init_struct);
     mpu_region_enable();
 
     /* enable the MPU */
     ARM_MPU_Enable(MPU_MODE_PRIV_DEFAULT);
+}
+
+//--angcyo
+void main()
+{
+    cache_enable();
+    mpu_config();
+    systick_config();
+
+    //gd_eval_led_init(LED1);
+    gd_eval_led_init(LED2);
+
+    //gd_eval_led_on(LED1);
+    //gd_eval_led_on(LED2);
+
+    gd_eval_com_init(EVAL_COM);
+    uint32_t fw_ver = gd32h73x_75x_firmware_version_get();
+    printf("\r\nGD32H73x_75x series firmware version 固件版本: V%d.%d.%d!", (uint8_t)(fw_ver >> 24), (uint8_t)(fw_ver >> 16), (uint8_t)(fw_ver >> 8));
+    while (1)
+    {
+        uint32_t tick = tick_get();
+        printf("\nTick: %lu\r\n", tick);
+        delay_1ms(1000);
+        gd_eval_led_toggle(LED2);
+        // if (tick % 2 == 0)
+        // {
+        //     gd_eval_led_on(LED2);
+        // }
+        // else
+        // {
+        //     gd_eval_led_off(LED2);
+        // }
+    }
 }
