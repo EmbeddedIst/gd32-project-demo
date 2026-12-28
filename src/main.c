@@ -74,7 +74,7 @@ int main(void)
 #ifdef __FIRMWARE_VERSION_DEFINE
     fw_ver = gd32h73x_75x_firmware_version_get();
     /* print firmware version */
-    printf("\r\nGD32H73x_75x series firmware version: V%d.%d.%d", (uint8_t)(fw_ver >> 24), (uint8_t)(fw_ver >> 16), (uint8_t)(fw_ver >> 8));
+    printf("\r\nGD32H73x_75x series firmware version 固件版本: V%d.%d.%d!", (uint8_t)(fw_ver >> 24), (uint8_t)(fw_ver >> 16), (uint8_t)(fw_ver >> 8));
 #endif /* __FIRMWARE_VERSION_DEFINE */
 
     /* print out the clock frequency of system, AHB, APB1 and APB2 */
